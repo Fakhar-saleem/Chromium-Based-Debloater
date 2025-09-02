@@ -1,0 +1,187 @@
+# Browser Security and Privacy Configuration
+# Optimized for performance, privacy, and security
+
+# Shared extension configuration
+browserExtensions: &browserExtensions
+  ExtensionManifestV2Availability: 2
+  ExtensionInstallForcelist:
+    - "edibdbjcniadpccecjdfdjjppcpchdlm"  # I don't care about cookies
+    - "fhcgjolkccmbidfldomjliifgaodjagh"  # Cookie AutoDelete
+    - "ldpochfccmkkmhdbclfhpagapcfdljkj"  # Decentraleyes
+    - "bbeaicapbccfllodepmimpkgecanonai"  # Better History
+    - "mnjggcdmjocbbbhaepdhchncahnbgone"  # SponsorBlock
+    - "jaadjnlkjnhohljficgoddcjmndjfdmi"  # LocalCDN
+    - "cjpalhdlnbpafiamejdnhcphjbkeiagm"  # uBlock Origin
+    - "nkgllhigpcljnhoakjkgaieabnkmgdkb"  # Privacy Badger
+    
+  ExtensionInstallBlocklist:
+    - "*"  # Default block policy
+
+chrome: &chrome
+  <<: *browserExtensions
+  
+  # Core Privacy Settings
+  AllowOutdatedPlugins: false
+  BlockThirdPartyCookies: true
+  SafeBrowsingEnabled: true
+  SafeBrowsingExtendedReportingEnabled: false
+  SafeBrowsingSurveysEnabled: false
+  SafeBrowsingDeepScanningEnabled: false
+  
+  # Permission Controls
+  DefaultGeolocationSetting: 2
+  DefaultNotificationsSetting: 2
+  DefaultLocalFontsSetting: 2
+  DefaultSensorsSetting: 2
+  DefaultSerialGuardSetting: 2
+  
+  # Telemetry and Data Collection
+  CloudReportingEnabled: false
+  DeviceActivityHeartbeatEnabled: false
+  DeviceMetricsReportingEnabled: false
+  HeartbeatEnabled: false
+  LogUploadEnabled: false
+  MetricsReportingEnabled: false
+  ReportAppInventory: ""
+  ReportDeviceActivityTimes: false
+  ReportDeviceAppInfo: false
+  ReportDeviceSystemInfo: false
+  ReportDeviceUsers: false
+  ReportWebsiteTelemetry: ""
+  
+  # Account and Authentication
+  PasswordManagerEnabled: false
+  PasswordSharingEnabled: false
+  PasswordLeakDetectionEnabled: false
+  AutofillCreditCardEnabled: false
+  BrowserSignin: 0
+  SyncDisabled: true
+  
+  # Browser Behavior
+  AlternateErrorPagesEnabled: false
+  BackgroundModeEnabled: false
+  BrowserGuestModeEnabled: false
+  BuiltInDnsClientEnabled: false
+  DefaultBrowserSettingEnabled: false
+  ParcelTrackingEnabled: false
+  RelatedWebsiteSetsEnabled: false
+  ShoppingListEnabled: false
+  QuickAnswersEnabled: false
+  DriveDisabled: true
+  
+  # User Experience
+  BookmarkBarEnabled: true
+  HomepageLocation: "https://www.google.com"
+  RestoreOnStartup: 1
+  IncognitoModeAvailability: 0
+  ProxyMode: "direct"
+  DnsOverHttpsMode: "secure"
+
+brave: &brave
+  <<: *chrome
+  
+  # Brave Privacy Features
+  BraveRewardsDisabled: false
+  BraveAdsEnabled: true
+  
+  # Brave-specific Policies
+  BraveAIChatEnabled: false
+  BraveNewsDisabled: true
+  BraveP3AEnabled: false
+  BraveSpeedreaderEnabled: false
+  BraveStatsPingEnabled: false
+  BraveSyncUrl: ""
+  BraveTalkDisabled: true
+  BraveVPNDisabled: true
+  BraveWalletDisabled: true
+  BraveWaybackMachineEnabled: false
+  BraveWebDiscoveryEnabled: false
+  TorDisabled: true
+  
+  # Override for Brave
+  HomepageLocation: "https://search.brave.com"
+  ExtensionInstallForcelist:
+    - "cjpalhdlnbpafiamejdnhcphjbkeiagm;https://clients2.google.com/service/update2/crx"
+
+edge: &edge
+  <<: *chrome
+  
+  # Edge Extension Management
+  ControlDefaultStateOfAllowExtensionFromOtherStoresSettingEnabled: true
+  BlockExternalExtensions: false
+  ExtensionInstallForcelist:
+    - "odfafepnkmbhccpbejgmiehpchacaeak"  # uBlock Origin for Edge
+    - "djkjpnciiommncecmdefpdllknjdmmmo"  # Cookie AutoDelete for Edge
+    - "kkacdgacpkediooahopgcbdahlpipheh"  # I don't care about cookies for Edge
+    - "ihknoknoahjhldmpdoajjdkfjhddgpcd"  # Blank Tab for Edge
+  
+  # Microsoft Integration Controls
+  AADWebSiteSSOUsingThisProfileEnabled: false
+  ImplicitSignInEnabled: false
+  LinkedAccountEnabled: false
+  ProactiveAuthWorkflowEnabled: false
+  SeamlessWebToBrowserSignInEnabled: false
+  WebToBrowserSignInEnabled: false
+  
+  # Edge-specific Features
+  EdgeCollectionsEnabled: true
+  EdgeShoppingAssistantEnabled: false
+  AIGenThemesEnabled: false
+  AllowGamesMenu: false
+  BingAdsSuppression: true
+  ComposeInlineEnabled: false
+  CryptoWalletEnabled: false
+  
+  # Performance and UI
+  ExtensionsPerformanceDetectorEnabled: false
+  PerformanceDetectorEnabled: false
+  PinBrowserEssentialsToolbarButton: false
+  StartupBoostEnabled: false
+  HubsSidebarEnabled: false
+  
+  # New Tab Configuration
+  NewTabPageAllowedBackgroundTypes: 3
+  NewTabPageAppLauncherEnabled: false
+  NewTabPageBingChatEnabled: false
+  NewTabPageContentEnabled: false
+  NewTabPageHideDefaultTopSites: true
+  NewTabPagePrerenderEnabled: false
+  NewTabPageQuickLinksEnabled: false
+  NewTabPageLocation: "about:blank"
+  
+  # Security Settings
+  SmartScreenEnabled: false
+  SmartScreenPuaEnabled: false
+  SmartScreenForTrustedDownloadsEnabled: false
+  SmartScreenDnsRequestsEnabled: false
+  
+  # Data Collection Controls
+  DiagnosticData: 0
+  PersonalizationReportingEnabled: false
+  UserFeedbackAllowed: false
+  UrlDiagnosticDataEnabled: false
+  ExperimentationAndConfigurationServiceControl: 0
+  
+  # Microsoft Services
+  MicrosoftEdgeInsiderPromotionEnabled: false
+  MicrosoftOfficeMenuEnabled: false
+  OutlookHubMenuEnabled: false
+  ShowMicrosoftRewards: false
+  ShowOfficeShortcutInFavoritesBar: false
+  ShowRecommendationsEnabled: false
+  
+  # Enhanced Security Features
+  AutomaticHttpsDefault: true
+  ConfigureDoNotTrack: true
+  HttpsUpgradesEnabled: true
+  TranslateEnabled: true
+  PromptForDownloadLocation: false
+  
+  # Additional Privacy Controls
+  ForceSync: false
+  InAppSupportEnabled: false
+  ResolveNavigationErrorsUseWebService: false
+  SearchSuggestEnabled: false
+  
+  # Override homepage for Edge
+  HomepageLocation: "https://www.bing.com"
